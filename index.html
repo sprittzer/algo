@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wave Pathfinding</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Волновой алгоритм</h1>
+</header>
+
+<div id="grid-wrapper">
+  <div id="grid"></div>
+</div>
+
+<div class="toolbar">
+  <!-- Пошаговое управление + play/pause по центру -->
+  <button class="btn" id="btn-back" onclick="doStepBack()" title="Шаг назад">⏮</button>
+  <button class="btn btn--play" id="btn-playpause" onclick="togglePlayPause()" title="Запустить">▶</button>
+  <button class="btn" id="btn-fwd"  onclick="doStepForward()" title="Шаг вперёд">⏭</button>
+
+  <div class="sep"></div>
+
+  <button class="btn" onclick="loadMaze()" title="Лабиринт">&#9641;</button>
+  <button class="btn" onclick="resetAll()" title="Сброс">&#8635;</button>
+
+  <div class="sep"></div>
+
+  <div class="speed-row">
+    <span>Скорость</span>
+    <input type="range" id="speed" min="1" max="10" value="5"
+           oninput="updateSpeed(+this.value)">
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <span class="stat__val" id="s-visited">0</span>
+    <span class="stat__lbl">Просмотрено</span>
+  </div>
+  <div class="stat">
+    <span class="stat__val" id="s-path">–</span>
+    <span class="stat__lbl">Длина пути</span>
+  </div>
+  <div class="stat">
+    <span class="stat__val" id="s-time">–</span>
+    <span class="stat__lbl">Время BFS</span>
+  </div>
+  <div class="stat">
+    <span class="stat__val" id="s-step">–</span>
+    <span class="stat__lbl">Шаг</span>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="legend__item">
+    <div class="legend__dot" style="background:#10b981"></div>Старт
+  </div>
+  <div class="legend__item">
+    <div class="legend__dot" style="background:#f43f5e"></div>Финиш
+  </div>
+  <div class="legend__item">
+    <div class="legend__dot" style="background:#818cf8"></div>Фронт волны
+  </div>
+  <div class="legend__item">
+    <div class="legend__dot" style="background:#e0e7ff;border:1px solid #c7d2fe"></div>Посещено
+  </div>
+  <div class="legend__item">
+    <div class="legend__dot" style="background:#fbbf24"></div>Путь
+  </div>
+</div>
+
+<div class="hint" id="hint">ЛКМ — стена · ПКМ — стереть · тяни старт/финиш</div>
+
+<script src="js/bfs.js"></script>
+<script src="js/maze.js"></script>
+<script src="js/grid.js"></script>
+<script src="js/animator.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
